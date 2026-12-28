@@ -2,7 +2,6 @@ const links = [
     'https://raw.githubusercontent.com/Azalurg/homepage/main/script/index.js',
     'https://raw.githubusercontent.com/Azalurg/homepage/main/script/weather.js',
     'https://raw.githubusercontent.com/Azalurg/Crypta/master/src/tools/vigenereBeispiel.py',
-    'https://raw.githubusercontent.com/Azalurg/yt-mp3/main/script.py',
     'https://raw.githubusercontent.com/Azalurg-Uni-Projects/003-java-freeMarket/main/Market/game/Game.java',
     'https://raw.githubusercontent.com/Azalurg/zoo-manager/master/src/main/java/com/github/azalurg/zoomanager/custom/RandomId.java',
     'https://raw.githubusercontent.com/Azalurg/rust_playground/master/book/guessing_game/src/main.rs',
@@ -10,7 +9,7 @@ const links = [
     'https://raw.githubusercontent.com/Azalurg/rust_playground/master/game/character/src/main.rs',
     'https://raw.githubusercontent.com/Azalurg/LibraAlchemy/master/src/scanner.rs',
     'https://raw.githubusercontent.com/Azalurg/Data-Science-and-ML/master/real_time_virtualization/03_K-Nearest_Neighbors.py',
-    'https://github.com/Azalurg/yt-mp3/blob/main/main.py',
+    'https://raw.githubusercontent.com/Azalurg/yt-mp3/main/main.py',
     'https://raw.githubusercontent.com/Azalurg/EchoTimer/master/script.js',
     'https://raw.githubusercontent.com/Azalurg/yt-mp3/development/src/playlist.py',
     'https://raw.githubusercontent.com/Azalurg/RPSLS/master/src/game.py'
@@ -72,7 +71,10 @@ function fetch_and_print() {
         .then(text => {
             print(text, 0, fetch_and_print);
         })
-        .catch(error => console.error(`Error fetching ${link}:`, error))
+        .catch(error => {
+            console.error(`Error fetching ${link}:`, error);
+            fetch_and_print();
+        });
 };
 
 fetch(shuffleArray(links).pop())
@@ -88,4 +90,7 @@ fetch(shuffleArray(links).pop())
         document.querySelector('#background').innerHTML += '<br><br>';
         fetch_and_print();
     })
-    .catch(error => console.error(`Error fetching ${link}:`, error));
+    .catch(error => {
+        console.error('Error fetching the first file:', error);
+        fetch_and_print();
+    });
